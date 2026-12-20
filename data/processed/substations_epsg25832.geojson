@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "substations_epsg25832",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::25832" } },
+"features": [
+{ "type": "Feature", "properties": { "substation_id": "node/13639061686", "name": "UW Nordhausen-Salza", "voltage_kv": "110000", "operator": "Thüringer Energienetze" }, "geometry": { "type": "Point", "coordinates": [ 622886.541199837578461, 5709036.833338594064116 ] } },
+{ "type": "Feature", "properties": { "substation_id": "way/137807549", "name": "UW Nordhausen", "voltage_kv": "110000", "operator": "Thüringer Energienetze" }, "geometry": { "type": "Point", "coordinates": [ 625384.508201371179894, 5704875.429497702978551 ] } },
+{ "type": "Feature", "properties": { "substation_id": "way/157164284", "name": "UW Wolkramshausen", "voltage_kv": "220000", "operator": "50Hertz Transmission" }, "geometry": { "type": "Point", "coordinates": [ 620561.617390456376597, 5700204.476043942384422 ] } },
+{ "type": "Feature", "properties": { "substation_id": "way/35141237", "name": "Schaltwerk Wolkramshausen Süd", "voltage_kv": "110000", "operator": "Thüringer Energienetze" }, "geometry": { "type": "Point", "coordinates": [ 620686.07528859807644, 5700064.733078728429973 ] } },
+{ "type": "Feature", "properties": { "substation_id": "way/45330411", "name": "UW Wolkramshausen", "voltage_kv": "110000", "operator": "Thüringer Energienetze" }, "geometry": { "type": "Point", "coordinates": [ 620556.315836059162393, 5700327.988345285877585 ] } }
+]
+}

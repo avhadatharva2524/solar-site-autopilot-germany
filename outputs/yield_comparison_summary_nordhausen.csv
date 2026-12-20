@@ -1,0 +1,3 @@
+config_id,config_label,tilt_deg,azimuth_desc,dc_capacity_mwp,ac_capacity_mw,dc_ac_ratio,bifacial_gain_pct,annual_dc_energy_mwh,annual_ac_energy_mwh,specific_yield_kwh_per_kwp,performance_ratio_pct,capacity_factor_pct,peak_ac_power_mw,morning_evening_share_pct
+SOUTH_OPT_32,South-Facing (Optimal Tilt 32°),32.0,180° (Due South),10.0,8.93,1.12,5.2,11696.9,11453.6,1145.4,85.71,13.07,8.93,37.8
+EAST_WEST_12,"East-West Ground Dome (12° Tilt, Bifacial)",12.0,90° East (50%) / 270° West (50%),10.0,8.33,1.2,2.2,9379.5,9169.3,916.9,82.64,10.47,7.57,41.3

@@ -1,0 +1,61 @@
+{
+  "site_rank": 1,
+  "plot_id": "NDH_PV_381",
+  "flik_id": "DETHLIAL45302S02",
+  "site_layout": {
+    "plot_id": "NDH_PV_381",
+    "dxf_path": "site_1_layout_nordhausen.dxf",
+    "preview_png_path": "phase3_site_1_layout_preview.png",
+    "parcel_area_ha": 7.87,
+    "fenced_area_ha": 7.47,
+    "row_spacing": {
+      "latitude_deg": 51.505,
+      "declination_deg": -23.44,
+      "solar_elevation_noon_deg": 15.05,
+      "tilt_deg": 20.0,
+      "table_slant_m": 4.784,
+      "table_horizontal_proj_m": 4.495,
+      "table_ridge_delta_h_m": 1.636,
+      "shadow_length_m": 6.083,
+      "row_pitch_m": 10.579,
+      "clear_aisle_width_m": 6.083,
+      "ground_coverage_ratio": 0.4522
+    },
+    "num_module_tables": 173,
+    "num_strings": 308,
+    "num_modules": 8624,
+    "installed_capacity_mwp": 5.347,
+    "num_inverters": 15,
+    "inverter_unit_kva": 330.0,
+    "total_ac_capacity_mva": 4.95,
+    "fence_perimeter_m": 1984.8
+  },
+  "electrical_sld": {
+    "dxf_path": "site_1_electrical_sld_nordhausen.dxf",
+    "preview_png_path": "phase3_site_1_sld_preview.png",
+    "substation_name": "UW Nordhausen",
+    "cable_sizing": {
+      "design_capacity_mwp": 10.0,
+      "nominal_voltage_kv": 20.0,
+      "cos_phi": 0.95,
+      "apparent_power_mva": 10.53,
+      "max_current_a": 303.87,
+      "gis_straight_distance_m": 1662.1,
+      "route_tortuosity_factor": 1.2,
+      "routed_cable_length_m": 1994.5,
+      "conductor_material": "Aluminum (XLPE NA2XS(F)2Y)",
+      "conductivity_m_per_ohm_mm2": 30.0,
+      "reactance_ohm_per_km": 0.12,
+      "max_allowed_vdrop_pct": 1.0,
+      "analytical_min_area_mm2": 206.9,
+      "selected_cross_section_mm2": 240,
+      "num_parallel_systems": 1,
+      "rated_ampacity_total_a": 360.0,
+      "cable_designation": "(3x1x240 mm² Al/25) NA2XS(F)2Y 12/20 kV",
+      "voltage_drop_v": 177.8,
+      "voltage_drop_pct": 0.889,
+      "peak_ohmic_loss_kw": 76.74,
+      "peak_ohmic_loss_pct": 0.767
+    }
+  }
+}

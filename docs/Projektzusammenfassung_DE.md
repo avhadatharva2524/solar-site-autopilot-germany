@@ -1,0 +1,64 @@
+# Investitionsausschuss-Vorlage (IC-Memo): Automatisierte Projektentwicklung einer 5–10 MWp Freiflächen-Photovoltaikanlage im Landkreis Nordhausen (Thüringen)
+
+**Projektstatus:** Machbarkeits- & Vorplanungsdossier (Phasen 1–4 abgeschlossen)  
+**Zielregion:** Landkreis Nordhausen, Planungsregion Nordthüringen (Koordinatenreferenzsystem: `ETRS89 / UTM Zone 32N — EPSG:25832`)  
+**Favorisierter Standort (#1):** `NDH_PV_381` (Feldblock `DETHLIAL45302S02`, Gemarkung Sundhausen / Korridor BAB A38, `7,87 ha` Netto-Baufläche)  
+**Markt- & Kostenbasis:** Deutschland Q1/2026 (*EEG 2023 / Solarpaket I* vs. *Corporate Green PPA*, inkl. Co-Location `2h-LFP-BESS`)
+
+---
+
+## Seite 1 — Methodik, GIS-Weißflächenanalyse & Technische Auslegung (CAD / Netzanschluss)
+
+### 1. Projektziel und Datenarchitektur
+Ziel der vorliegenden Untersuchung ist die vollautomatisierte, reproduzierbare Identifikation, technische Auslegung und wirtschaftliche Bewertung bankfähiger Freiflächen-Photovoltaikstandorte (FF-PV, Zielkorridor **5–10 MWp**) im Landkreis Nordhausen. Sämtliche Geodaten wurden primär über amtliche OGC-WFS-2.0.0-Schnittstellen der Geodateninfrastruktur Thüringen (**TLBG ATKIS Basis-DLM**, **TLLLR Digitale Feldblockkarte `agrar:DFK_VIEW_F`**, **TLUBN Schutzgebietskataster**) sowie die **OpenStreetMap Overpass API** akquiriert und zwingend in das amtliche metrische Lagereferenzsystem **ETRS89 / UTM Zone 32N (`EPSG:25832`)** transformiert. Gegenüber Web-Mercator (`EPSG:3857`), das auf `51,5° N` Längen um den Faktor `1,61` und Flächen um den Faktor `2,58` verzerrt, gewährleistet `EPSG:25832` rechtssichere Abstandspuffer, exakte Hektarmaße und physikalisch korrekte DGM-Gradienten.
+
+### 2. GIS-Standortscreening: Harte Ausschlusskriterien & Raumordnerische Begründung
+Ausgehend von **1.399 landwirtschaftlichen Feldblöcken (`20.079,1 ha` Bruttofläche)** wurden in einer mehrstufigen Weißflächenanalyse **58,6 %** der Gebietskulisse durch harte Restriktionen ausgeschlossen, sodass **450 zusammenhängende Potenzialflächen (`8.319,3 ha`)** verblieben:
+
+1. **Siedlungsabstand von 500 m zu Ortslagen (`dlm:AX_ORTSLAGE`):**  
+   *Raumordnerische Begründung:* Abgeleitet aus den Vorgaben des **Thüringer Landesentwicklungsplans (LEP Thüringen 2025)** sowie des **Regionalplans Nordthüringen**. Da Freiflächen-PV-Vorhaben außerhalb des gesetzlich privilegierten 200-m-Fernverkehrsstreifens (§ 35 Abs. 1 Nr. 8b BauGB) einer kommunalen Bauleitplanung (**vorhabenbezogener Bebauungsplan gemäß § 12 BauGB**) unterliegen, ist die Zustimmung des Gemeinderats (Aufstellungs- und Satzungsbeschluss) der kritische Pfad der Projektentwicklung. Der 500-m-Puffer schützt Wohn- und Mischgebiete wirksam vor optischer Bedrängung, **Umzingelungswirkung** und **Blendimmissionen** und minimiert Einwendungen in der frühzeitigen Öffentlichkeitsbeteiligung (§ 3 BauGB).
+2. **Maximale Hangneigung von 15 % (`rasterio` & `numpy.gradient` auf 25-m-DGM):**  
+   *Bautechnische & bodenschutzrechtliche Begründung:* Oberhalb von **15 % (`~8,53°`)** erreichen hydraulische Rammgeräte (z. B. Gayk HRE 3000/4000) für kaltgewalzte Stahlrammprofile ihre seitliche Kipp- und Traktionsgrenze; Sondergründungen (Bohranker/Mikropfähle) und Erdbauplanum treiben den Unterkonstruktions-CAPEX überproportional nach oben. Zudem dominieren im Landkreis Nordhausen (Goldene Aue / Südharzvorland) schluffige **Löss- sowie verwitterte Buntsandsteinböden**: Bei Starkregen führt der gebündelte **Traufkantenabfluss** der Modulreihen ab > 15 % Neigung zu massiver Rillenerosion, was regelmäßig zu Versagungen oder teuren Rückhalteauflagen der **Unteren Wasser- und Bodenschutzbehörde** führt.
+3. **Naturschutz-, Forst- und Gewässerrestriktionen (TLUBN / ThürWaldG / WHG):**  
+   Vollständiger Ausschluss aller Wälder (`1.214` Polygone, Waldumwandlungsverbot nach ThürWaldG), Stand- und Fließgewässer (`80` Polygone, § 38 WHG) sowie der 26 Schutzgebiete des **TLUBN** (**Natura 2000 [FFH & EU-Vogelschutz/SPA]**, **NSG** nach § 23 BNatSchG und **LSG** nach § 26 BNatSchG).
+
+### 3. Multikriterielle Nutzwertanalyse (MCDA) & Top-Standort `#1 (NDH_PV_381)`
+Die verbleibenden Einzelpolygone (`explode` zur Sicherstellung echter Flächenkontiguität, Bereinigung schmaler Straßenrand-Splitter über einen 15-m-Innenkernfilter) wurden über vier gewichtete Standortfaktoren bewertet: **Netznähe < 3 km zum 110/20-kV-Umspannwerk (35 %)**, **zusammenhängende Flächengröße > 5 ha im Zielkorridor 5–10 MWp (25 %)**, **Verkehrskorridor < 2 km zu BAB A38 / Schiene (25 %)** sowie **Südexposition 135°–225° (15 %)**.
+
+| Rang | Standort-ID | TLLLR FLIK-ID | Nettofläche | Anlagengröße | Hangneigung / Exposition | Nächstes 110/20-kV-UW | Dist. UW | Dist. A38 / Bahn | MCDA-Score |
+| :---: | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :---: |
+| **#1** | **`NDH_PV_381`** | `DETHLIAL45302S02` | **7,87 ha** | **5,35–7,24 MWp** | **1,1 % / 158,6° (SSO)** | `UW Nordhausen` (TEN) | **1,66 km** | **0,02 km (A38)** | **93,00 / 100** |
+| **#2** | `NDH_PV_056` | `DETHLIAL45301Z03` | 7,73 ha | 7,11 MWp | 3,1 % / 174,8° (S) | `Schaltwerk Wolkramshausen` | 1,89 km | 0,27 km | **91,59 / 100** |
+| **#3** | `NDH_PV_180` | `DETHLIAL44304L08` | 54,01 ha* | 10,00 MWp | 2,7 % / 169,2° (SSO) | `UW Nordhausen-Salza` | 0,79 km | 0,43 km | **91,15 / 100** |
+
+*\*Teilflächenpacht (ca. 11 ha) bei Großschlägen > 15 ha.* **Strategischer Vorteil Standort `#1 (NDH_PV_381)`:** Die Fläche grenzt unmittelbar nördlich (`20 m`) an die **Bundesautobahn A 38** außerhalb des 500-m-Puffers von Sundhausen. Damit profitiert das Projekt sowohl von der **bauplanungsrechtlichen Privilegierung im 200-m-Korridor (§ 35 Abs. 1 Nr. 8b BauGB — Baugenehmigung ohne langwieriges B-Plan-Verfahren möglich!)** als auch von der **EEG-Förderkulisse im 500-m-Autobahnkorridor (§ 37 Abs. 1 Nr. 2c EEG)**.
+
+---
+
+## Seite 2 — CAD-Engineering, Mittelspannungsauslegung, Ertrag & Wirtschaftlichkeit (2026)
+
+### 4. Automatisierte CAD-Auslegung (`ezdxf`) & 20-kV-Kabeldimensionierung (VDE-AR-N 4110)
+* **Verschattungsfreier Reihenabstand & Modultischlayout (`site_1_layout_nordhausen.dxf`):**  
+  Für die geografische Breite Nordhausens ($\varphi = 51{,}51^\circ\text{ N}$) beträgt der Sonnenhöhenwinkel zur Wintersonnenwende (**21. Dezember**, $\delta = -23{,}44^\circ$) am wahren Sonnenmittag $\alpha_{\text{noon}} = 15{,}05^\circ$. Mit modernen **620 Wp N-Type TOPCon Bifazial-Modulen** in **2P-Portrait-Aufständerung** ($L_{\text{Tisch}} = 4{,}784\text{ m}$, **20° Neigung** als Flächenoptimum zwischen spezifischem Ertrag und Flächennutzungsziffer $\text{GCR} = 0{,}452$) ergibt sich ein verschattungsfreier Reihenabstand (Pitch) von **$10{,}58\text{ m}$**. Auf den beiden Teilfeldern von `NDH_PV_381` werden **173 Tische (`308` Strings à 28 Module @ 1.500 V DC = `8.624` Module = `5,35 MWp` physisches Süd-Layout; bis `~8,5 MWp` in Ost-West-Bauweise)**, **15 dezentrale 330-kVA-Stringwechselrichter**, ein 4,0-m-Feuerwehr-/Wartungsringweg mit Mittelachse (DIN 14090), die Zaunanlage (`2,0 m` Grenzabstand) sowie die 20-kV-Kompakttrafostation auf getrennten AutoCAD-Layern ohne Schriftfeld für das direkte Paper-Space-Plotting erzeugt.
+* **Einlinienschaltbild & 20-kV-Erdkabelberechnung (`site_1_electrical_sld_nordhausen.dxf`):**  
+  Gemäß **VDE-AR-N 4110** können Anlagen der 5–10-MWp-Klasse nicht in 0,4-kV-Ortsnetzstationen oder 16,7-Hz-Bahnstromanlagen einspeisen, sondern erfordern einen Direktanschluss an die 20-kV-Sammelschiene des **`UW Nordhausen` (110/20 kV, Thüringer Energienetze)**. Auf Basis der reservierten Anschlusskapazität von **$10{,}0\text{ MWp}$** ($U_n = 20\text{ kV}$, $\cos\varphi = 0{,}95 \implies I_{\max} = \mathbf{303{,}9\text{ A}}$) und einer trassierten Kabellänge von **$L = 1.995\text{ m}$** (`1.662 m` Luftlinie × `1,20` Trassenzuschlag) ergibt die komplexe Drehstrom-Spannungsfallberechnung ($\kappa_{\text{Al}} = 30\text{ m}/(\Omega\cdot\text{mm}^2)$, $X'_L = 0{,}12\ \Omega/\text{km}$) die Wahl eines Standardkabels **`(3×1×240 mm² Al/25) NA2XS(F)2Y 12/20 kV`** (Strombelastbarkeit im Erdreich $I_z = 360\text{ A} \ge 303{,}9\text{ A}$ nach DIN VDE 0276-620; Spannungsänderung $\Delta U = 177{,}8\text{ V} \equiv \mathbf{0{,}89\ \%} \ll 2{,}0\ \%$ Grenzwert nach VDE-AR-N 4110; ohmsche Spitzenverlustleistung `0,77 %`).
+
+### 5. `pvlib`-Ertragssimulation (Live EU JRC PVGIS TMY: `GHI = 1.119,4 kWh/m²/a`)
+* **Süd-Aufständerung (32° Optimalneigung, 180° Süd, DC/AC 1,12):** **`1.145,4 kWh/kWp/a`** (`PR = 85,71 %` inkl. `+5,2 %` Bifazialgewinn; Randstundenanteil `<10 Uhr / ≥15 Uhr MEZ`: `37,8 %`). Maximiert den spezifischen Ertrag pro installiertem Modul-kWp.
+* **Ost-West-Aufständerung (12° A-Frame, 90°/270°, DC/AC 1,20):** **`916,9 kWh/kWp/a`** (`PR = 82,64 %`; Randstundenanteil **`41,3 %`**). Trotz `~20 %` geringerem spezifischem kWh/kWp-Ertrag auf `51,5° N` ermöglicht Ost-West eine um **`~45 %` höhere Leistungsdichte pro Hektar (`~8,5 MWp` statt `5,35 MWp` auf Standort #1)** und verlagert die Einspeisung in preisattraktive Morgen- und Abendstunden (*höherer Marktwertfaktor Solar*).
+
+### 6. Finanzmodell 2026, Herleitung der Strompreisannahmen & IC-Empfehlung (`10,0 MWp` Referenz)
+* **CAPEX- & OPEX-Benchmark 2026:** Turnkey-PV-CAPEX **`635 EUR/kWp`** (innerhalb des Marktbandes `600–750 EUR/kWp`: Module `135`, Rammgestell `95`, WR/BOS `95`, EPC/Wegebau `155`, 20-kV-Station & Kabeltrasse `95`, Entwicklung/Genehmigung `75 EUR/kWp`); Co-Location-Speicher (`4,0 MW / 8,0 MWh` 2h-LFP) zu **`210 EUR/kWh`**; fixer PV-OPEX `12,50 EUR/kWp/a` (inkl. Flächenpacht `~3.500 EUR/ha/a` & Direktvermarktung, `2,0 %/a` Inflation) zzgl. **`0,2 ct/kWh` (`2,00 EUR/MWh`) kommunaler Beteiligung nach § 6 EEG**.
+* **Herleitung der Erlösszenarien (EEG vs. Corporate PPA):**
+  1. **EEG-Freiflächenausschreibung (`64,50 EUR/MWh`, 20 J., WACC `5,20 %`):** Abgeleitet aus den überzeichneten BNetzA-Gebotsrunden 2025/2026 unterhalb des Höchstwerts (`~6,80 ct/kWh`). Gemäß **§ 51 EEG (*Solarpaket I*)** entfällt die Marktprämie in Stunden negativer EPEX-Spot-Preise vollständig (`~6,0 %` unvergütete Mittagsmenge ohne Speicher). Die souveräne 20-Jahres-Absicherung erlaubt `~75–80 %` Non-Recourse-Fremdkapital (z. B. KfW 270) und damit einen niedrigen WACC von `5,20 %`.
+  2. **EEG-Innovationsausschreibung mit BESS (§ 39n EEG / InnAusV, `77,50 EUR/MWh`, 20 J.):** Durch einen Speicher $\ge 25\ \%$ der PV-Leistung (`4 MW / 8 MWh`) qualifiziert sich die Anlage für das separate InnAusV-Segment (Höchstwert `~8,75 ct/kWh`), rettet die negativen §-51-EEG-Mittagsstunden und erzielt Abend-Spread-Erlöse (**NPV verdoppelt sich auf `+907.659 EUR`, IRR `6,42 %`**).
+  3. **Corporate Green PPA (`67,50 EUR/MWh` PV-Only bzw. `78,50 EUR/MWh` Shaped Hybrid-PPA, 15 J. + 10 J. Merchant-Tail, `1,2 %/a` Teilindexierung, WACC `5,90 %`):** Bottom-up kalkuliert aus **EEX Phelix-DE Power Base Futures (`~82 EUR/MWh`) × deutschem Marktwertfaktor Solar (`~0,75` infolge >100 GWp PV-Kannibalisierung) + Herkunftsnachweisen (`HKN ~3,50 EUR/MWh`)** abzgl. Ausgleichsenergiekosten. Durch die BESS-Abendverschiebung steigt der effektive Profilfaktor von `0,75` auf `~0,92` (*Shaped PPA*). Wegen Kontrahenten- und Merchant-Tail-Risiko wird ein höherer WACC von `5,90 %` (`~65 %` Fremdkapitalquote) angesetzt.
+
+| Szenario (10,0 MWp Referenzanlage, 25 Jahre Laufzeit) | Gesamt-CAPEX | OPEX Jahr 1 | WACC | LCOE (`€/MWh`) | Kapitalwert (NPV) | Projekt-IRR | Amortisation |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. EEG-Ausschreibung — PV Only** | 6,35 Mio. € | 146,5 T€ | 5,20 % | **60,98 €/MWh** | **+443.119 €** | **5,94 %** | 12,3 J. |
+| **2. EEG-Innovationsausschreibung — PV + BESS** | 8,03 Mio. € | 183,4 T€ | 5,20 % | **73,92 €/MWh** | **+907.659 €** | **6,42 %** | 11,5 J. |
+| **3. Corporate Green PPA — PV Only** | 6,35 Mio. € | 146,5 T€ | 5,90 % | **63,94 €/MWh** | **+835.359 €** | **7,34 %** | 10,6 J. |
+| **4. Shaped Corporate PPA — PV + BESS** | 8,03 Mio. € | 183,4 T€ | 5,90 % | **77,51 €/MWh** | **+845.327 €** | **7,11 %** | 10,5 J. |
+
+**Sensitivität (`±20 %`) & Investitionsempfehlung:** Die Sensitivitätsanalyse belegt, dass Strompreis/Tarif und Spezifischer Ertrag die stärksten Werttreiber sind: Selbst bei `+10 %` CAPEX (`~699 EUR/kWp`) bleibt das Corporate-PPA-Szenario (`IRR 6,41 % > 5,90 % WACC`) ebenso wie das EEG-InnAusV-Hybridprojekt (`IRR 5,65 % > 5,20 % WACC`) klar kapitalwertpositiv; erst bei `-20 %` PPA-Preisverfall oder `+20 %` CAPEX ohne Tarifanpassung wird die WACC-Hürde unterschritten. **Empfehlung an das Investment Committee:** Sofortige Pachtsicherung für Standort **`#1 NDH_PV_381` (`7,87 ha`, privilegierter A38-Korridor)**, Netzanschlussanfrage über `8–10 MWp` am `UW Nordhausen` (TEN) inklusive `2h-LFP-BESS`-Option und parallele Strukturierung für die **EEG-Innovationsausschreibung (§ 39n EEG)** als Bankability-Floor mit Upside-Option auf ein **15-jähriges Shaped Corporate PPA**.

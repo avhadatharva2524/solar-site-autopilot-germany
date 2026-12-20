@@ -1,0 +1,112 @@
+{
+  "study_area": "Landkreis Nordhausen (Thüringen)",
+  "target_crs": "EPSG:25832",
+  "bbox_wgs84": [
+    10.66,
+    51.42,
+    10.94,
+    51.56
+  ],
+  "layers": [
+    {
+      "layer_name": "dgm_nordhausen",
+      "category": "Terrain (DGM)",
+      "source_tier": "SYNTHETIC_FALLBACK",
+      "source_detail": "Georeferenced Landkreis Nordhausen Geomorphology DGM (25m, EPSG:25832)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "793x642 px (25m res)",
+      "output_file": "data/processed/dgm_nordhausen_epsg25832.tif",
+      "elapsed_seconds": 0.4
+    },
+    {
+      "layer_name": "settlements",
+      "category": "Land Use (Geoportal Thüringen ATKIS)",
+      "source_tier": "LIVE_OFFICIAL_WFS_WCS",
+      "source_detail": "Geoportal Thüringen ATKIS Basis-DLM WFS (dlm:AX_ORTSLAGE)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "55 polygons",
+      "output_file": "data/processed/settlements_epsg25832.geojson",
+      "elapsed_seconds": 1.59
+    },
+    {
+      "layer_name": "forests",
+      "category": "Land Use (Geoportal Thüringen ATKIS)",
+      "source_tier": "LIVE_OFFICIAL_WFS_WCS",
+      "source_detail": "Geoportal Thüringen ATKIS Basis-DLM WFS (dlm:AX_WALD)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "1214 polygons",
+      "output_file": "data/processed/forests_epsg25832.geojson",
+      "elapsed_seconds": 1.59
+    },
+    {
+      "layer_name": "water_bodies",
+      "category": "Land Use (Geoportal Thüringen ATKIS)",
+      "source_tier": "LIVE_OFFICIAL_WFS_WCS",
+      "source_detail": "Geoportal Thüringen ATKIS Basis-DLM WFS (AX_STEHENDES/FLIESSGEWAESSER)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "80 polygons",
+      "output_file": "data/processed/water_bodies_epsg25832.geojson",
+      "elapsed_seconds": 1.59
+    },
+    {
+      "layer_name": "field_blocks",
+      "category": "Parcels & Field Blocks (TLLLR Schlagkataster)",
+      "source_tier": "LIVE_OFFICIAL_WFS_WCS",
+      "source_detail": "Geoportal Thüringen / TLLLR Digitale Feldblockkarte (agrar:DFK_VIEW_F)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "1399 field blocks",
+      "output_file": "data/processed/field_blocks_epsg25832.geojson",
+      "elapsed_seconds": 10.35
+    },
+    {
+      "layer_name": "protected_areas",
+      "category": "Protected Areas (TLUBN: Natura 2000 / NSG / LSG)",
+      "source_tier": "LIVE_OFFICIAL_WFS_WCS",
+      "source_detail": "TLUBN Schutzgebiete WFS (NSG, LSG, FFH, EU-Vogelschutzgebiet)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "26 zones",
+      "output_file": "data/processed/protected_areas_epsg25832.geojson",
+      "elapsed_seconds": 1.96
+    },
+    {
+      "layer_name": "substations",
+      "category": "Infrastructure (Grid & Transport)",
+      "source_tier": "LIVE_OSM_OVERPASS",
+      "source_detail": "OpenStreetMap Overpass API (power=substation)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "5 features",
+      "output_file": "data/processed/substations_epsg25832.geojson",
+      "elapsed_seconds": 0.32
+    },
+    {
+      "layer_name": "power_lines",
+      "category": "Infrastructure (Grid & Transport)",
+      "source_tier": "LIVE_OSM_OVERPASS",
+      "source_detail": "OpenStreetMap Overpass API (power=line)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "135 features",
+      "output_file": "data/processed/power_lines_epsg25832.geojson",
+      "elapsed_seconds": 0.32
+    },
+    {
+      "layer_name": "motorway_a38",
+      "category": "Infrastructure (Grid & Transport)",
+      "source_tier": "LIVE_OSM_OVERPASS",
+      "source_detail": "OpenStreetMap Overpass API (highway=motorway)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "157 features",
+      "output_file": "data/processed/motorway_a38_epsg25832.geojson",
+      "elapsed_seconds": 0.32
+    },
+    {
+      "layer_name": "railways",
+      "category": "Infrastructure (Grid & Transport)",
+      "source_tier": "LIVE_OSM_OVERPASS",
+      "source_detail": "OpenStreetMap Overpass API (railway=rail)",
+      "crs": "EPSG:25832",
+      "feature_or_pixel_count": "362 features",
+      "output_file": "data/processed/railways_epsg25832.geojson",
+      "elapsed_seconds": 0.32
+    }
+  ]
+}
